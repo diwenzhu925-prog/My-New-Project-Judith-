@@ -1,3 +1,9 @@
+title: "新闻议程设置分析项目计划书"
+author: "谭天河"
+date: "2026-07-10"
+format: html
+editor: visual
+---
 # Project Proposal: News Agenda-Setting Analysis via Word Cloud  
 # 项目计划书：基于词云的新闻议程设置分析
 
@@ -69,6 +75,7 @@ In the era of information explosion, online news hotlists serve as a direct refl
 
 - 一张高清词云图（`output/wordcloud.png`）。
 ![词云图示例](wordcloud.png)  
+![这是项目生成的新闻词云图](wordcloud.png)
 - 终端输出高频词TOP 10及其出现次数。  
 - 本双语项目计划书（即当前文档）。
 
