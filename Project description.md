@@ -79,7 +79,8 @@ In the era of information explosion, online news hotlists serve as a direct refl
 - This bilingual project proposal (the current document).
 
 **中文：**  
-- 一张高清词云图（`output/wordcloud.png`）。  
+- 一张高清词云图（`output/wordcloud.png`）。 
+![词云图示例](wordcloud.png) 
 - 终端输出高频词TOP 10及其出现次数。  
 - 本双语项目计划书（即当前文档）。
 
