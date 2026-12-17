@@ -46,7 +46,6 @@ quarto render FinalReport-Individual.qmd
 - [采集及按来源去重](src/spider.py) 和 [分词、计数与可视化](src/analysis.py)
 - [网页服务](app.py) 和 [交互页面](templates/index.html)
 - [图表生成](figures.py) 和 [离线复核测试](test_report.py)
-- [初始项目计划书](Project%20description.qmd) 保留早期单平台设计。根目录及 output 下的旧词云与正式报告所用的 figures 目录分开保存。
 
 ## 热点议题自动分类
 
