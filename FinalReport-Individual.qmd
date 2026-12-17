@@ -20,31 +20,42 @@ format:
 #text(size:25pt, weight:"bold")[四个平台的热榜里，#linebreak()哪些词最突出？]
 #v(4mm)
 #text(size:14pt)[基于 Python 的标题分析与交互式词云实验]
+#v(3mm)
+#text(size:16pt,weight:"bold",fill:rgb("#116b68"))[Which Terms Stand Out Across Four Trending Lists?]
+#v(2mm)
+#text(size:11pt)[Title analysis and interactive word clouds in Python]
 #v(5mm)
 #text(size:10pt)[原项目组　谭天河、朱迪雯、李晟存]
+#text(size:9pt)[Original team: 谭天河 · 朱迪雯 · 李晟存]
 #v(9mm)
 #image("figures/frequency.png",width:94%)
 #v(5mm)
 #text(size:10pt,fill:rgb("#13766c"))[四个平台等权时的前十个词　/　单位为次]
+#text(size:9pt)[Top ten terms by raw frequency across four equally weighted platforms]
 #v(1fr)
 #line(length:100%,stroke:0.7pt+rgb("#13766c"))
-#text(size:13pt)[个人补交　朱迪雯]
+#text(size:10pt)[个人补交 / Individual submission　朱迪雯]
 #h(1fr)
-#text(size:10pt)[样本日期　2026 年 12 月 16 日]
+#text(size:10pt)[样本日期 / Sample date　2026-12-16]
 #pagebreak()
-#set page(numbering: "1", header: [#text(size: 9pt, fill: rgb("#13766c"))[SUM26001    /    FINAL PROJECT #h(1fr) 多平台热榜研究]])
+#set page(numbering: "1", header: [#text(size: 9pt, fill: rgb("#13766c"))[SUM26001    /    FINAL PROJECT #h(1fr) 多平台热榜研究   /   TRENDING TOPICS]])
 #show heading: it => block(above: 1.2em, below: 0.7em, text(fill: rgb("#116b68"), it))
 ```
 
-# 01　研究问题与主要发现
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
 
-百度和今日头条的热榜上同时出现了“特朗普：美国愿向中国出口更多芯片”这条标题。按平台分别统计，“芯片”出现了两次。将相同标题合并后，这个词只出现一次。两种结果回答了不同的问题，前者反映一条表述在各平台上的出现情况，后者反映有多少种标题使用了这一表述。
+# 01　研究问题与主要发现　·　中文
+
+百度和今日头条的热榜上同时出现了“特朗普：美国愿向中国出口更多芯片”这条标题。按平台分别统计，“芯片”出现了两次。将相同标题合并后，这个词只出现一次。两种结果回答了不同的问题，前者反映一条表述在各平台上的出现情况，后者反映合并相同标题后的词频。
 
 这一差别在项目从百度扩展到微博、B 站和今日头条后显现出来。2026 年 12 月 16 日，四个平台各采集了 15 条记录，合计 60 条，对应 57 个不同标题。其中，“特朗普”在合并相同标题前后均居首位，出现次数从 10 次降至 8 次。
 
 ![](figures/cloud0.png){width=74%}
 
-**图 1　四个平台等权时的综合词云。** 字号表示相对词频。每个词每出现一次计 1 分，因此即使各平台的标题数量相同，较长的标题仍有更多机会影响词云。
+**图 1　四个平台等权时的综合词云。** 字号表示相对词频。每个词每出现一次计 1 分，因此即使各平台的标题数量相同，较长的标题仍有更多机会影响词云。词云最多展示 200 个词。
 
 ## 研究范围与问题
 
@@ -52,7 +63,33 @@ McCombs 与 Shaw（1972）的议程设置研究考察了媒体突出报道的议
 
 {{< pagebreak >}}
 
-# 02　样本与处理方法
+```{=typst}
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
+```
+
+# 01　Research questions and findings · EN
+
+Baidu and Toutiao carried the same headline: “Trump: The US is willing to export more chips to China.” Counting each platform’s entry gives two occurrences of “chips.” Collapsing identical titles leaves one. The first count captures repetition across feeds. The second measures word frequency after exact duplicates have been removed.
+
+This distinction emerged when the project expanded from Baidu to include Weibo, Bilibili and Toutiao. On 16 December 2026, we collected 15 entries per platform. The 60 entries contained 57 distinct titles. “Trump” remained the most frequent term after deduplication, although its count fell from ten to eight.
+
+![](figures/cloud0.png){width=74%}
+
+**Figure 1. Combined word cloud with equal weights.** Type size reflects relative frequency. Each occurrence counts once, so longer titles give words more chances to appear. The cloud retains the original Chinese terms. The three leading terms are 特朗普 (Trump), 美国 (United States) and 中国 (China). The display is limited to 200 terms.
+
+## Scope of the study
+
+McCombs and Shaw (1972) examined how the prominence of issues in media coverage relates to the importance the public assigns to them. This study focuses on the media side of that relationship. Which terms stand out in trending titles, and how much does that prominence depend on the counting method? We compare frequencies before and after deduplication, vary the weight of each platform in turn, then return to the titles to identify the topics behind the words.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
+
+# 02　样本与处理方法　·　中文
 
 程序于北京时间 2026 年 12 月 16 日依次向四个平台发起请求，首次与末次请求相隔 9 秒。表 1 记录了各次请求的发起时间。程序按各平台返回的顺序选取前 15 条标题，清除首尾空白，再在平台内部合并完全相同的标题。本轮采集的 60 条记录均予保留。
 
@@ -78,7 +115,43 @@ McCombs 与 Shaw（1972）的议程设置研究考察了媒体突出报道的议
 
 {{< pagebreak >}}
 
-# 03　哪些词反复出现
+```{=typst}
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
+```
+
+# 02　Sample and methods · EN
+
+On 16 December 2026, the program requested four public rankings in sequence. Nine seconds separated the first and last requests. Table 1 gives the start time of each request in Beijing time. We took the first 15 entries in the order returned by each source, trimmed surrounding whitespace and removed exact duplicates within each platform. All 60 entries remained.
+
+| Platform | Start | Raw | Retained | Tokens | Types |
+|:---|:---|---:|---:|---:|---:|
+| Baidu | 15:32:26 | 15 | 15 | 76 | 69 |
+| Weibo | 15:32:29 | 15 | 15 | 62 | 61 |
+| Bilibili | 15:32:31 | 15 | 15 | 85 | 81 |
+| Toutiao | 15:32:35 | 15 | 15 | 71 | 64 |
+| Combined | — | 60 | 60 | 294 | 245 |
+
+**Table 1. Sample composition.** Filtering left 294 word occurrences (tokens) and 245 distinct terms (types) across all four sources. The archive `sample.json` preserves the titles, their order and the request times.
+
+## Why keep identical titles?
+
+Baidu and Weibo both listed “Chinese and US leaders reach important consensus.” Keeping only the first occurrence would assign this title to Baidu simply because the program queried it first. For platform comparisons we kept both entries. To isolate the effect of repetition we also recalculated frequencies using the 57 distinct titles.
+
+## Chinese word segmentation
+
+Jieba segmented each title. We removed stopwords and single characters, retaining multi-character tokens containing at least one letter or Chinese character. A term appearing twice in a title counted twice. In the baseline, each occurrence carried equal weight regardless of rank, likes or views.
+
+Context matters when checking segmentation. Jieba initially extracted 美元 (“US dollar”) from 中美元首 (“Chinese and US leaders”), introducing a currency term into a diplomatic headline. Adding the full phrase to the dictionary yielded four units: “Chinese and US leaders,” “reach,” “important” and “consensus.” Counts for “China” and “United States” therefore cover only the standalone terms. More headlines refer to the two countries than these counts suggest.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
+
+# 03　哪些词反复出现　·　中文
 
 ![](figures/frequency.png){width=95%}
 
@@ -99,7 +172,38 @@ McCombs 与 Shaw（1972）的议程设置研究考察了媒体突出报道的议
 
 {{< pagebreak >}}
 
-# 04　调整权重会改变什么
+```{=typst}
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
+```
+
+# 03　Which terms recur? · EN
+
+![](figures/frequency.png){width=95%}
+
+**Figure 2. Ten terms by frequency.** From top to bottom: Trump, United States, China, will not, president, dinner, willing to, export, chips and suddenly. Thirty terms occur twice each. The chart shows the first six of those ties in collection order.
+
+## Reading the titles behind the counts
+
+“Trump” appears five times on Baidu, four times on Toutiao and once on Weibo. These ten mentions span a dinner, chip exports and NATO. A recurring name can draw attention across several distinct issues.
+
+“United States” and “China” each appear five times. Two mentions of each come from the chip export headline discussed at the outset. It also names Trump, so merging its two entries reduces all three counts. Table 2 shows the results after merging every exact match.
+
+| Counting rule | Titles | Trump | US | China | Chips |
+|:---|---:|---:|---:|---:|---:|
+| All entries | 60 | 10 | 5 | 5 | 2 |
+| Distinct titles | 57 | 8 | 4 | 4 | 1 |
+
+**Table 2. Frequencies under two counting rules.** Trump stays first, with the United States and China tied for second. The count for chips falls by half. Two NATO headlines use different Chinese forms for Ukraine, 乌 and 乌克兰. Both survive exact matching, so distinct titles can still describe the same event.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
+
+# 04　调整权重会改变什么　·　中文
 
 合并相同标题后，前三个词的相对位置保持稳定。如果保留全部 60 条记录，增加某个平台在统计中的分量，结果又会怎样？实验每轮只把一个平台的权重从 1 调到 3，其余平台维持等权。例如，“特朗普”共出现 10 次，其中 5 次来自百度。百度加权后，这 5 次各多计 2 分，总分为 10 + 2 × 5 = 20 分。
 
@@ -125,7 +229,43 @@ McCombs 与 Shaw（1972）的议程设置研究考察了媒体突出报道的议
 
 {{< pagebreak >}}
 
-# 05　四个平台的议题分布
+```{=typst}
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
+```
+
+# 04　How platform weights affect rankings · EN
+
+The top three terms held their positions after deduplication. What happens when one source receives more weight? Each run keeps all 60 entries and triples the weight of one platform. Five of the ten mentions of Trump come from Baidu. Giving each two extra points raises the score to 10 + 2 × 5 = 20.
+
+| Source | Trump | US | China | AI | Stable | Dinner |
+|:---|---:|---:|---:|---:|---:|---:|
+| Equal | 10 | 5 | 5 | 2 | 2 | 2 |
+| Baidu × 3 | 20 | 9 | 7 | 2 | 2 | 6 |
+| Weibo × 3 | 12 | 7 | 9 | 2 | 2 | 2 |
+| Bilibili × 3 | 10 | 5 | 5 | 6 | 2 | 2 |
+| Toutiao × 3 | 18 | 9 | 9 | 2 | 6 | 2 |
+
+**Table 3. Six terms across five scenarios.** The US and China tie at five points each in the baseline. The US leads by two points when Baidu receives triple weight. China leads by two when Weibo does.
+
+```{=typst}
+#grid(columns: (46%,46%), gutter: 10pt,
+  [#image("figures/cloud1.png",width:100%) #align(center)[Baidu × 3]],
+  [#image("figures/cloud2.png",width:100%) #align(center)[Weibo × 3]],
+  [#image("figures/cloud3.png",width:100%) #align(center)[Bilibili × 3]],
+  [#image("figures/cloud4.png",width:100%) #align(center)[Toutiao × 3]])
+```
+
+**Figure 3. Four weighting scenarios.** Each cloud scales to its own maximum. Use Table 3 for comparisons. Tripling Bilibili’s weight lifts AI, 全民 (“everyone”), 制作 (“production”) and 假如 (“what if”) from two to six points, tying for second. The first three come from a shared creator campaign tag. Identifying each video’s subject requires reading beyond the tag.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
+
+# 05　四个平台的议题分布　·　中文
 
 词频分析保留标题中可见的活动标签，议题分类则着眼于每条标题所描述的内容。为减少共用标签对判断的影响，程序统一全角和半角字符后，先移除“【AI全民制作人】”，再按八类议题词典分别统计匹配到的不同关键词数。每条记录归入匹配词最多的一类。若多个类别并列第一，或标题涉及人民币票面人物，则留待复核。没有匹配词的记录归入“其他”。
 
@@ -145,7 +285,37 @@ B 站有 5 条标题归入“游戏与网络文化”，另有 8 条归入“其
 
 {{< pagebreak >}}
 
-# 06　网页实现与复核
+```{=typst}
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
+```
+
+# 05　Topic distribution across platforms · EN
+
+The frequency analysis includes visible campaign tags. For topic classification, the program normalizes character widths and removes the shared tag 【AI全民制作人】 before counting distinct keyword matches in eight topic dictionaries. Each entry goes to the category with the most matches. Ties and ambiguous titles about people depicted on banknotes go to review. Entries with no matches fall under “Other.”
+
+![](figures/topics.png){width=100%}
+
+**Figure 4. Titles per category.** Rows show Baidu, Weibo, Bilibili and Toutiao, with 15 entries each. The legend reads across: politics and international affairs, economics and finance, science and technology, social issues, arts and entertainment, sports, gaming and internet culture, weather and environment, pending review, other. Weights apply only to the frequency experiment.
+
+## How the dictionary shapes the comparison
+
+Politics and international affairs accounts for five titles each on Baidu and Toutiao, a third of each sample. Weibo has two in this category and three in science and technology. The chip export headline on Baidu and Toutiao matches “Trump,” “export” and “chips” in three different categories. The tie sends both entries to review.
+
+Five Bilibili titles fall under gaming and internet culture and eight under “Other.” A question like “What if you grew a year older every year?” builds suspense while giving the classifier few clues about the subject.
+
+## What coverage measures
+
+The program assigned 40 of 60 entries to a topic, flagged five for review and left 15 under “Other.” This gives 66.7% coverage. We refined the rules on the same sample, so measuring accuracy requires a separate set of independently labeled titles.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
+
+# 06　网页实现与复核　·　中文
 
 ```{=typst}
 #grid(columns: (47%, 1fr), gutter: 16pt,
@@ -174,7 +344,46 @@ B 站有 5 条标题归入“游戏与网络文化”，另有 8 条归入“其
 
 {{< pagebreak >}}
 
-# 07　开发困难与处理结果
+```{=typst}
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
+```
+
+# 06　Reproducing the results in the web app · EN
+
+```{=typst}
+#grid(columns: (47%, 1fr), gutter: 16pt,
+  [#image("figures/web.png",width:100%) #text(size:9pt)[Figure 5. The archived sample with equal weights.]],
+  [
+    #strong[Load the baseline] \
+    Select “载入报告样本” (Load report sample). Each source has 15 entries. Trump leads with ten mentions. Select any topic to inspect the titles and their sources.
+
+    #v(10pt)
+    #strong[Change the weights] \
+    Set Bilibili to triple weight. The app recalculates the same batch. AI rises from two to six points while Trump stays at ten. Restore equal weights to see raw counts.
+
+    #v(10pt)
+    #strong[Collect fresh data] \
+    The collection button requests new rankings and displays each source’s count. If all requests fail, the page labels the demonstration data. The archived sample remains available separately.
+
+    #v(10pt)
+    #strong[Check a phrase] \
+    Paste one title per line. Try “中美元首达成重要共识” to check that the tokenizer keeps “中美元首” together.
+  ])
+```
+
+## From saved images to an interactive view
+
+The original command-line tool saved a word cloud. As the number of sources grew, tracing a large word back to individual titles became difficult. The web page brings titles, sources and counts together. The server assigns each batch an identifier and keeps the latest 32 batches so users can compare weights on the same data. After a restart, the report sample can be reloaded from disk.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
+
+# 07　开发困难与处理结果　·　中文
 
 ## 在不同系统上显示中文
 
@@ -196,7 +405,39 @@ B 站有 5 条标题归入“游戏与网络文化”，另有 8 条归入“其
 
 {{< pagebreak >}}
 
-# 08　分类复核与项目收获
+```{=typst}
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
+```
+
+# 07　Development challenges and solutions · EN
+
+## Displaying Chinese across operating systems
+
+Moving from macOS to Windows required checking both package installation and font support. The initial project notes describe a broken copy of pip. Rebuilding the virtual environment restored package installation. A separate problem appeared when the cloud displayed boxes in place of Chinese characters.
+
+The original program used the macOS path to PingFang, which was missing on Windows. The revised program searches for Microsoft YaHei, SimHei, PingFang and WenQuanYi fonts and selects an available file. Chinese characters rendered correctly in all five clouds generated on Windows.
+
+## Identifying the source when collection fails
+
+The program includes five demonstration titles for offline use. During the first test in a restricted environment, name resolution failed for all four sites. The program still produced a cloud from the examples. The image alone gave no indication that collection had failed.
+
+The app now records results by platform and labels each dataset as live, archived, demonstration or custom text. The Baidu collector first reads data embedded in the page. The other three collectors parse their respective API responses. With network access restored, each source returned 15 entries. The report uses that archived batch throughout.
+
+## Separating weight changes from ranking updates
+
+The early web app requested fresh rankings every time it generated a cloud. If a title entered or left a ranking between requests, both the sample and the weights could affect the type sizes.
+
+Collection and scoring now run separately. The server retrieves the original batch by its identifier, and the renderer uses a fixed random seed. Two Toutiao titles use 平稳 (“stable”), one about the power supply and one about economic activity. Tripling Toutiao’s weight gives each occurrence three points. The score reaches six while the count remains two.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(lang: "zh",size:11.5pt)
+#set par(leading:0.82em)
+```
+
+# 08　分类复核与项目收获　·　中文
 
 ## 活动标签怎样影响议题判断
 
@@ -216,62 +457,116 @@ B 站有 5 条标题归入“游戏与网络文化”，另有 8 条归入“其
 
 {{< pagebreak >}}
 
-# 09　讨论与结论
-
-## 同一张词云中的两类重复
-
-在本轮样本中，“特朗普”在五种权重方案下都排在首位。合并完全相同的标题后，它的频次从 10 次降至 8 次，仍高于其他词。相比之下，“美国”和“中国”在等权时并列，分别提高百度和微博的权重后，两者的先后顺序随之改变。
-
-解释词频时还需区分两类重复。百度与今日头条收录相同的芯片出口标题，使同一条表述在综合统计中出现两次。B 站的两条视频则因共用活动标签而重复出现“AI”等词。两种重复都会放大词云中的字号，前者反映同一表述跨平台出现，后者反映平台标识在不同内容中反复使用。
-
-## 结论的适用范围
-
-各平台虽然都取了 15 条标题，B 站却有 85 个有效词次，微博仅有 62 个。与此同时，B 站有 8 条标题归入“其他”。较长的标题为词频统计提供了更多词语，议题识别却依赖标题是否包含明确线索。因此，比较各平台的议题分布时，还应同时考察词典覆盖率。
-
-本次实验中的三倍权重用于观察排名对统计口径的敏感程度。若要比较某个词在各平台上的普遍程度，后续可以改用含有该词的标题占比，让同一标题中的重复用词只计一次。
-
-回到议程设置研究，本次分析能够说明特定时点上四个榜单突出呈现了哪些词语。要进一步考察媒体议题与公众关注的关系，还需在多个日期的固定时段采集榜单，统一视频标题与热搜词条的议题编码，并将结果与同期公众调查数据对照。
-
 ```{=typst}
-#v(1fr)
-#line(length: 100%, stroke: 0.6pt + rgb("#7796a1"))
-#set text(size: 9.5pt)
+#set text(lang: "en",size:10.5pt)
+#set par(leading:0.68em)
 ```
 
-数据采集于北京时间 2026 年 12 月 16 日。以下链接指向动态来源，复核本次结果请使用仓库中的 `sample.json` 和 `figures.py`。
+# 08　Reviewing labels and lessons learned · EN
 
-[百度实时热搜](https://top.baidu.com/board?tab=realtime)　·　[微博热搜](https://weibo.com/ajax/side/hotSearch)　·　[B 站全站榜](https://api.bilibili.com/x/web-interface/ranking/v2?rid=0&type=all)　·　[今日头条热榜](https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc)
+## When a campaign tag changes the topic
+
+Two Bilibili titles ended with 【AI全民制作人】. The first classifier assigned one video to science and technology solely because the tag included AI. Removing the tag leaves “Wukong: The evidence I left behind.” With no clear technology term in the title, the revised classifier assigns it to “Other.”
+
+![](figures/review.png){width=83%}
+
+**Figure 6. Titles awaiting review.** Select “待复核” (Pending review) to inspect matches and choose a category for each title. “自动” (Automatic) restores the initial label.
+
+## Preserving the reasons for a decision
+
+The browser saves edits by dataset and restores them when the same sample is loaded. The JSON export keeps each title, its source and matching keywords alongside the initial label, any manual revision and the final category.
+
+## Lessons learned
+
+Extracting “US dollar” from “Chinese and US leaders” was a word boundary error. AI really did appear in the video titles, but as part of a campaign tag. Reviewing the originals led to separate changes in segmentation and classification.
 
 {{< pagebreak >}}
 
 ```{=typst}
-#set text(size: 11.5pt)
+#set text(lang: "en",size:10pt)
+#set par(leading:0.68em)
 ```
 
-# 参考文献与数据来源
+# 09　讨论与结论 / Discussion and conclusions
 
-## 参考文献
+## 同一张词云中的两类重复 / Two sources of repetition
+
+在本轮样本中，“特朗普”在五种权重方案下都排在首位。合并完全相同的标题后，它的频次从 10 次降至 8 次，仍高于其他词。相比之下，“美国”和“中国”在等权时并列，分别提高百度和微博的权重后，两者的先后顺序随之改变。
+
+Trump ranked first under all five weighting schemes and still led after deduplication reduced his count from ten to eight. The US and China tied at baseline, but their order reversed depending on whether Baidu or Weibo received extra weight.
+
+解释词频时还需区分两类重复。百度与今日头条收录相同的芯片出口标题，使同一条表述在综合统计中出现两次。B 站的两条视频则因共用活动标签而重复出现“AI”等词。两种重复都会放大词云中的字号，前者反映同一表述跨平台出现，后者反映平台标识在不同内容中反复使用。
+
+The chip export headline recurred across two platforms. Two different Bilibili videos shared a campaign tag. Both patterns make words more prominent in a cloud, yet one reflects repeated wording across feeds and the other a shared platform label.
+
+## 结论的适用范围 / Limits of interpretation
+
+各平台虽然都取了 15 条标题，B 站却有 85 个有效词次，微博仅有 62 个。与此同时，B 站有 8 条标题归入“其他”。较长的标题为词频统计提供了更多词语，议题识别却依赖标题是否包含明确线索。因此，比较各平台的议题分布时，还应同时考察词典覆盖率。
+
+Bilibili contributed 85 tokens and Weibo 62 from 15 titles each. Eight Bilibili titles fell under “Other.” Longer titles can yield more tokens while offering few topic clues, so comparisons should also report dictionary coverage.
+
+本次实验中的三倍权重用于观察排名对统计口径的敏感程度。若要比较某个词在各平台上的普遍程度，后续可以改用含有该词的标题占比，让同一标题中的重复用词只计一次。
+
+Triple weights test sensitivity to the counting rule. To measure how widely a term occurs, future work could compare the share of titles containing it, counting each title once.
+
+回到议程设置研究，本次分析能够说明特定时点上四个榜单突出呈现了哪些词语。要进一步考察媒体议题与公众关注的关系，还需在多个日期的固定时段采集榜单，统一视频标题与热搜词条的议题编码，并将结果与同期公众调查数据对照。
+
+This snapshot describes the vocabulary of four rankings at one point in time. Studying agenda setting and public attention would require repeated sampling at consistent times, comparable topic coding across formats and independent survey data from the same periods.
+
+```{=typst}
+#v(1fr)
+#line(length: 100%, stroke: 0.6pt + rgb("#7796a1"))
+#set text(size:8.8pt)
+```
+
+数据采集于北京时间 2026 年 12 月 16 日。以下链接指向动态来源，复核本次结果请使用仓库中的 `sample.json` 和 `figures.py`。
+
+Collected on 16 December 2026 (Beijing time). The links below show changing rankings. Use `sample.json` and `figures.py` to reproduce the findings.
+
+[百度实时热搜 Baidu](https://top.baidu.com/board?tab=realtime)　·　[微博热搜 Weibo](https://weibo.com/ajax/side/hotSearch)　·　[B 站全站榜 Bilibili](https://api.bilibili.com/x/web-interface/ranking/v2?rid=0&type=all)　·　[今日头条热榜 Toutiao](https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc)
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(size:10pt)
+```
+
+# 参考文献与数据来源 / References and data sources
+
+## 参考文献 / Reference
 
 McCombs, M. E., & Shaw, D. L. (1972). The agenda-setting function of mass media. *Public Opinion Quarterly, 36*(2), 176–187.
 
-## 数据来源
+## 数据来源 / Data sources
 
 原始样本来自四个公开榜单。下表中的时间均为北京时间，日期为 2026 年 12 月 16 日。各平台取接口或页面返回的前 15 条记录。
 
-| 来源 | 采集时间 | 记录内容 | 条数 |
-|:---|:---|:---|---:|
-| 百度实时热搜 | 15:32:26 | 实时榜词条 | 15 |
-| 微博热搜 | 15:32:29 | 实时热搜词条 | 15 |
-| B 站全站榜 | 15:32:31 | 视频标题 | 15 |
-| 今日头条热榜 | 15:32:35 | 热榜事件标题 | 15 |
+The first 15 entries from each ranking were collected on 16 December 2026. Times below are request start times in Beijing.
 
-## 数据与图表的对应关系
+| 来源 / Source | 时间 / Time | 内容 / Content | 条数 / N |
+|:---|:---|:---|---:|
+| 百度实时热搜 Baidu| 15:32:26 | 实时榜词条 Trends| 15 |
+| 微博热搜 Weibo| 15:32:29 | 实时热搜词条 Trends| 15 |
+| B 站全站榜 Bilibili| 15:32:31 | 视频标题 Video titles| 15 |
+| 今日头条热榜 Toutiao| 15:32:35 | 热榜事件标题 Event titles| 15 |
+
+## 数据与图表的对应关系 / Data and figures
 
 - **原始记录**　`sample.json` 按来源保存采集时间和原始顺序。表 1 的条数可逐项核对。
+
+- **Records**　`sample.json` preserves the order and time of each source’s entries for Table 1.
 - **词频与权重**　`src/analysis.py` 定义分词和筛选规则，`figures.py` 用同一批记录生成封面及图 1 至图 3。
+
+- **Word counts**　`src/analysis.py` defines the filters. `figures.py` generates the cover chart and Figures 1–3.
 - **议题分布**　`src/topics.py` 提供分类词典和判定规则。图 4 由 `figures.py` 生成，保留待复核和其他两组。
+
+- **Topics**　Figure 4 uses the rules in `src/topics.py` and retains both pending and unmatched entries.
 - **网页记录**　图 5 和图 6 分别展示等权页面与分类复核面板，均使用归档样本。
 
-## 复现环境
+- **Web interface**　Figures 5 and 6 show the archived sample and the review panel.
+
+## 复现环境 / Environment
 
 本次使用 Windows、Python 3.14、微软雅黑及 Quarto 的 Typst 排版引擎。Python 依赖版本收录在 `requirements.txt`。运行步骤见仓库首页。
+
+Windows, Python 3.14, Microsoft YaHei and Quarto with Typst. See `requirements.txt` for package versions and the README for instructions.
