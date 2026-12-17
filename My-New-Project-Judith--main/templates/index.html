@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多平台热榜词云</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #1a1a1a;
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; color: #fff; margin-bottom: 28px; }
+    header h1 { font-size: 28px; margin-bottom: 8px; }
+    header p { opacity: 0.85; font-size: 14px; }
+    .btn {
+      display: block; margin: 0 auto 28px; padding: 14px 40px;
+      font-size: 16px; font-weight: 600; color: #1e3c72;
+      background: #fff; border: none; border-radius: 999px;
+      cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.28); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: #fff; border-radius: 16px; padding: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+    .card h2 { font-size: 17px; margin-bottom: 14px; color: #2a5298;
+      border-left: 4px solid #2a5298; padding-left: 10px; }
+    .full { grid-column: 1 / -1; text-align: center; }
+    .full img { max-width: 100%; border-radius: 12px; }
+    ol { padding-left: 20px; }
+    ol li { padding: 5px 0; border-bottom: 1px dashed #eee; font-size: 14px; }
+    .rank { list-style: none; padding: 0; }
+    .rank li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 4px; border-bottom: 1px solid #f0f0f0;
+    }
+    .rank .word { font-weight: 600; }
+    .bar { height: 8px; border-radius: 4px;
+      background: linear-gradient(90deg,#1e3c72,#2a5298); }
+    .count { color: #888; font-size: 13px; margin-left: 8px; white-space: nowrap; }
+    .weight-row { text-align: center; color: #fff; margin-bottom: 16px; font-size: 14px; }
+    .weight-row select {
+      padding: 8px 12px; border-radius: 8px; border: none; font-size: 14px;
+      font-family: inherit; cursor: pointer; margin-left: 6px;
+    }
+    .btn.small { padding: 10px 26px; font-size: 14px; margin: 12px auto 0; }
+    .custom { max-width: 560px; margin: -12px auto 20px; color: #fff; }
+    .custom summary { cursor: pointer; text-align: center; font-size: 14px;
+      opacity: 0.9; padding: 6px; }
+    .custom textarea {
+      width: 100%; height: 120px; margin-top: 12px; padding: 12px;
+      border: none; border-radius: 12px; font-size: 14px; resize: vertical;
+      font-family: inherit; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .source { text-align: center; margin-bottom: 10px; }
+    .stats { text-align: center; margin-bottom: 16px; }
+    .stat { display: inline-block; margin: 3px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.85); color: #2a5298; font-size: 13px; font-weight: 600; }
+    .tag { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 6px;
+      background: #eef2fb; color: #2a5298; font-size: 12px; font-weight: 600; }
+    .badge { display: inline-block; padding: 5px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; }
+    .badge.real { background: #d1f7dd; color: #0a7a3d; }
+    .badge.sample { background: #ffe6c7; color: #b25e00; }
+    .hint { text-align:center; color:#fff; opacity:0.85; margin-top:10px; font-size:13px;}
+    .spinner {
+      display: inline-block; width: 18px; height: 18px; vertical-align: middle;
+      border: 3px solid rgba(30,60,114,0.25); border-top-color: #1e3c72;
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #results { display: none; }
+    #topics { grid-column:1/-1; }
+    #topics p, #titles small { display:block; font-size:13px; color:#526780; line-height:1.7; margin:7px 0; }
+    #topics select { padding:5px; border:1px solid #bbcdda; border-radius:7px; background:white; color:#183754; }
+    #breakdown { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:14px 0; }
+    #breakdown button { padding:10px; border-radius:8px; border:1px solid #cadce5; color:#194262; text-align:left; cursor:pointer; background:linear-gradient(to right,#d6f2eb var(--pct),#f4f8fb var(--pct)); }
+    #breakdown button[aria-pressed=true] { outline:2px solid #12776e; }
+    #titles { max-height:380px; overflow:auto; padding-left:34px; }
+    #titles li { padding:10px 0; overflow-wrap:anywhere; }
+    #exportTopics {background:#17645e;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+    #saveState {font-size:13px;color:#425974}
+    #topics summary { cursor:pointer; color:#175b78; padding:8px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>☁️ 四平台热榜词云</h1>
+      <p>聚合 百度 · 微博 · B站 · 头条 · 基于 Python 词云的议程设置分析</p>
+    </header>
+
+    <div class="weight-row">
+      <label for="topSelect">🎯 提高平台权重</label>
+      <select id="topSelect" disabled>
+        <option value="">各平台等权</option>
+        <option value="百度">百度（权重×3）</option>
+        <option value="微博">微博（权重×3）</option>
+        <option value="B站">B站（权重×3）</option>
+        <option value="头条">头条（权重×3）</option>
+      </select>
+    </div>
+
+    <button class="btn" id="run">🚀 抓取四平台热榜（等权）</button>
+
+    <button class="btn small" id="sample">载入报告样本</button>
+    <p class="hint">切换权重会沿用当前样本，选中平台的每次出现计 3 分。</p>
+    <details class="custom">
+      <summary>✍️ 或者：自己粘贴新闻文本生成词云（不依赖联网抓取）</summary>
+      <textarea id="customText" placeholder="每行一条新闻标题或一段话，例如：&#10;人工智能引领新一轮产业变革&#10;多地发布高温预警&#10;人工智能大模型竞争加剧"></textarea>
+      <button class="btn small" id="runCustom">生成词云</button>
+    </details>
+
+    <p class="hint" id="hint"></p>
+
+    <div id="results">
+      <p id="source" class="source"></p>
+      <p id="stats" class="stats"></p>
+      <div class="grid">
+        <section class="card" id="topics">
+          <h2>热点议题分布</h2>
+          <label>查看平台 <select id="topicSource"></select></label>
+          <p>每条标题计一次，按不同关键词命中数归类。并列或人民币人物类标题待复核，未命中归入其他。筛选仅作用于本区，词云权重与分类独立。</p>
+          <div id="breakdown"></div>
+          <button type="button" id="exportTopics">导出全部分类 JSON</button>
+          <span id="saveState" role="status"></span>
+          <details id="review">
+            <summary id="reviewLabel"></summary>
+            <p>选择“自动”可恢复原判。修订按样本保存在本浏览器，导出包含全部平台。</p>
+            <ol id="titles"></ol>
+          </details>
+        </section>
+        <div class="card full">
+          <h2>词云图</h2>
+          <img id="cloud" alt="词云图">
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <h2>📊 高频词 TOP 10</h2>
+          <ul class="rank" id="top10"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/topics.js"></script>
+  <script>
+    const btn = document.getElementById('run');
+    const btnCustom = document.getElementById('runCustom');
+    const hint = document.getElementById('hint');
+    const results = document.getElementById('results');
+
+    function render(data) {
+        // 数据来源徽章
+        const src = document.getElementById('source');
+        if (data.mode === 'custom' || data.mode === 'sample') {
+          src.textContent = data.mode === 'custom' ? '自定义文本' : '报告样本 · ' + data.stats[0].time.slice(0,10);
+        } else if (data.is_real) {
+          src.innerHTML = '<span class="badge real">✅ 真实数据</span>';
+        } else {
+          src.innerHTML = '<span class="badge sample">⚠️ 示例数据（未抓到真实热搜，词频可能都是 1）</span>';
+        }
+
+        // 各平台抓取条数统计
+        const statsEl = document.getElementById('stats');
+        statsEl.innerHTML = (data.stats || [])
+          .map(s => `<span class="stat">${s.source} ${s.count}</span>`).join('');
+
+        document.getElementById('cloud').src = data.image;
+
+        for (const option of select.options) {
+          option.disabled = !!option.value && !data.titles.some(t => t.source === option.value);
+        }
+        renderTopics(data);
+        const top10El = document.getElementById('top10');
+        top10El.innerHTML = '';
+        const max = data.top10.length ? data.top10[0].count : 1;
+        data.top10.forEach(item => {
+          const li = document.createElement('li');
+          const left = document.createElement('span');
+          left.className = 'word';
+          left.textContent = item.word;
+          const right = document.createElement('span');
+          right.style.display = 'flex';
+          right.style.alignItems = 'center';
+          const bar = document.createElement('span');
+          bar.className = 'bar';
+          bar.style.width = Math.max(20, (item.count / max) * 120) + 'px';
+          const cnt = document.createElement('span');
+          cnt.className = 'count';
+          cnt.textContent = item.count + (data.top ? ' 分' : ' 次');
+          right.appendChild(bar);
+          right.appendChild(cnt);
+          li.appendChild(left);
+          li.appendChild(right);
+          top10El.appendChild(li);
+        });
+
+        results.style.display = 'block';
+    }
+
+    let batch, lastTop = '';
+    const select = document.getElementById('topSelect');
+    const sample = document.getElementById('sample');
+    async function run(url, options, loadingMsg) {
+      sample.disabled = select.disabled = btn.disabled = true;
+      btnCustom.disabled = true;
+      hint.innerHTML = '<span class="spinner"></span>' + loadingMsg;
+      try {
+        const res = await fetch(url, options);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || ('服务器错误 ' + res.status));
+        batch = data.batch;
+        lastTop = select.value = data.top;
+        render(data);
+        hint.textContent = '✅ 完成！';
+      } catch (err) {
+        select.value = lastTop;
+        hint.textContent = '❌ 出错了：' + err.message;
+      } finally {
+        sample.disabled = select.disabled = btn.disabled = false;
+        btnCustom.disabled = false;
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      run('/api/generate', undefined, '正在抓取四平台热榜（等权），请稍候…');
+    });
+
+    sample.onclick = () => run('/api/generate?sample=1', undefined, '读取报告样本…');
+    select.onchange = () => {
+      if (batch) run('/api/generate?batch=' + batch + '&top=' + encodeURIComponent(select.value), undefined, '重新计算…');
+    };
+    if (location.search === '?report') sample.click();
+    btnCustom.addEventListener('click', () => {
+      const text = document.getElementById('customText').value;
+      run('/api/custom',
+        { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }) },
+        '正在分词并生成词云…');
+    });
+  </script>
+</body>
+</html>
